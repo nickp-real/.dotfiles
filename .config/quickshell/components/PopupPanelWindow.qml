@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Wayland
 
 PanelWindow {
     id: root
@@ -8,6 +9,9 @@ PanelWindow {
     signal close
 
     default property alias content: content.data
+
+    WlrLayershell.layer: WlrLayer.Overlay
+    exclusionMode: ExclusionMode.Ignore
 
     HyprlandFocusGrab {
         active: root.open

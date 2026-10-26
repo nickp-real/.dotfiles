@@ -6,7 +6,7 @@ QS_CONFIG = "~/.config/quickshell"
 MAIN_MONITOR = "eDP-1"
 HOME_MAIN_MONITOR = "DP-1" -- DP-2
 
--- Decoration
+--- @type HL.ConfigOpt.Decoration
 DECORATION = {
 	rounding = 8,
 	blur = {
@@ -23,25 +23,30 @@ DECORATION = {
 	},
 }
 
+--- @type HL.ConfigOpt.General
 GENERAL = {
 	gaps_in = 4,
 	gaps_out = 8,
 	border_size = 2,
+	resize_on_border = true,
 	col = {
 		active_border = "#61afef",
 		inactive_border = "#282c34",
 	},
 }
 
+--- @type HL.ConfigOpt.Gestures
 GESTURES = {
 	workspace_swipe_distance = 200,
 }
 
+--- @type HL.ConfigOpt.Cursor
 CURSOR = {
 	no_warps = true,
 	no_hardware_cursors = true,
 }
 
+--- @type HL.ConfigOpt.Input
 INPUT = {
 	kb_layout = "us, th",
 	kb_variant = "colemak_dh, ThaiMnc",

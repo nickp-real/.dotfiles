@@ -1,6 +1,5 @@
-import Quickshell
 import QtQuick
-import QtQuick.Controls
+import Quickshell
 import qs.components
 
 import "root:config.js" as Config
@@ -16,7 +15,6 @@ PopupPanelWindow {
     implicitWidth: 600
     implicitHeight: input.implicitHeight
     color: "transparent"
-    exclusionMode: ExclusionMode.Ignore
 
     anchors {
         top: true

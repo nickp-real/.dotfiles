@@ -1,3 +1,4 @@
+import QtQuick
 import Quickshell
 import Quickshell.Io
 
@@ -17,5 +18,10 @@ Scope {
         function hide(): void {
             root.open = false;
         }
+    }
+
+    Loader {
+        active: root.open
+        sourceComponent: BlurBackground {}
     }
 }
