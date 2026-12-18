@@ -97,3 +97,7 @@ vim.o.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,
 
 -- env
 g.python3_host_prog = "/usr/bin/python3"
+
+-- % match timeout
+g.matchparen_timeout = 2000
+g.matchparen_insert_timeout = 1000
