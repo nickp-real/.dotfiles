@@ -76,8 +76,7 @@ return {
         lsp_format = "first",
         timeout_ms = 3000,
         async = false,
-        quite = false,
-        filter = function(client) return client.name == "eslint" end,
+        quiet = false,
       },
       -- If this is set, Conform will run the formatter on save.
       -- It will pass the table to conform.format().
@@ -88,6 +87,10 @@ return {
       end,
       formatters = {
         jq = { prepend_args = { "--sort-keys" } },
+        ["goimports-reviser"] = {
+          prepend_args = { "-rm-unused" },
+          tmpfile_format = ".conformtmp/$RANDOM.$FILENAME",
+        },
       },
     },
   },
