@@ -86,6 +86,7 @@ return {
         "gdscript",
         "godot_resource",
         "gdshader",
+        "astro",
       },
     },
   },
