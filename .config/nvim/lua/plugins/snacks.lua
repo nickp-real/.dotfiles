@@ -169,6 +169,11 @@ return {
     { "<leader>fd", function() require("snacks").picker.diagnostics() end, desc = "[F]ind [D]iagnostics" },
     { "<leader>fr", function() require("snacks").picker.resume() end, desc = "[F]ind [R]esume" },
     {
+      "<leader>fp",
+      function() require("snacks").picker.projects() end,
+      desc = "[F]ind [P]rojects",
+    },
+    {
       "<leader>f.",
       function() require("snacks").picker.recent() end,
       desc = "[F]ind Recent Files ('.' for repeat)",
