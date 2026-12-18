@@ -112,7 +112,8 @@ return {
         return acc
       end)
       local extra_lsp = { "gdscript", "qmlls" }
-      vim.lsp.enable(vim.tbl_extend("force", lsp_config_names, extra_lsp))
+      vim.list_extend(lsp_config_names, extra_lsp)
+      vim.lsp.enable(lsp_config_names)
     end),
     ---@class MasonSettings
     opts = {
