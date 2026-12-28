@@ -6,6 +6,7 @@ hl.window_rule({ match = { title = "Open File" }, float = true })
 
 hl.window_rule({ match = { class = "slack" }, workspace = "4 silent" })
 hl.window_rule({ match = { class = "spotify" }, workspace = "5 silent" })
+hl.window_rule({ match = { class = "limusic-app" }, workspace = "5 silent" })
 
 -- # xwaylandvideobridge
 hl.window_rule({
