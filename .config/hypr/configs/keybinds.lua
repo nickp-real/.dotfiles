@@ -11,6 +11,11 @@ local function app2unit(cmd)
 	return hl.dsp.exec_cmd("app2unit -- " .. cmd)
 end
 
+---@param cmd string
+local function qs_ipc(cmd)
+	return hl.dsp.exec_cmd("qs ipc call " .. cmd)
+end
+
 hl.bind(main_mod("RETURN"), app2unit(TERMINAL))
 hl.bind(main_mod("Q"), hl.dsp.window.kill())
 hl.bind(main_mod("DELETE"), hl.dsp.exec_cmd("uwsm stop"))
@@ -62,8 +67,8 @@ hl.bind(main_mod("mouse:272"), hl.dsp.window.drag(), { mouse = true })
 hl.bind(main_mod("mouse:272"), hl.dsp.window.resize(), { mouse = true })
 
 -- rofi
-hl.bind(main_mod("R"), hl.dsp.exec_cmd("qs ipc call app-launcher toggle"))
-hl.bind(main_mod({ "SHIFT", "ESCAPE" }), hl.dsp.exec_cmd("qs ipc call startup-menu toggle"))
+hl.bind(main_mod("R"), qs_ipc("app-launcher toggle"))
+hl.bind(main_mod({ "SHIFT", "ESCAPE" }), qs_ipc("startup-menu toggle"))
 hl.bind(main_mod("V"), app2unit("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
 
 -- Screen brightness
@@ -98,7 +103,8 @@ hl.bind("SHIFT + PRINT", app2unit("grimblast copy area"))
 hl.bind(main_mod("PRINT"), app2unit("grimblast copy"))
 
 -- Lock screen
-hl.bind(main_mod({ "CTRL", "L" }), app2unit("hyprlock -q"))
+--hl.bind(main_mod({ "CTRL", "L" }), app2unit("hyprlock -q"))
+hl.bind(main_mod({ "CTRL", "L" }), qs_ipc("lock-screen lock"))
 
 -- lid switch, on = close, off = open
 hl.bind("switch:on:Lid Switch", function()
@@ -110,7 +116,7 @@ hl.bind("switch:on:Lid Switch", function()
 			disabled = true,
 		})
 	end
-end, { loacked = true })
+end, { locked = true })
 
 hl.bind("switch:off:Lid Switch", function()
 	local monitors = hl.get_monitors()
@@ -123,7 +129,7 @@ hl.bind("switch:off:Lid Switch", function()
 	if #monitors > 1 then
 		require("scripts.monitor").arrange_monitor()
 	end
-end, { loacked = true })
+end, { locked = true })
 
 -- # Plugins
 -- # bind = SUPERSHIFT, R, hyprload, reload

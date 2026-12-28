@@ -1,16 +1,15 @@
 hl.on("hyprland.start", function()
 	local cmd_list = {
-		"hyprlock", -- lockscreen at start
+		"env QS_ICON_THEME=Papirus QS_LOCK_ON_START=1 qs -c " .. QS_CONFIG,
 		"hyprctl setcursor Bibata-Modern-Ice 24",
 
 		-- Core
-		"~/.config/hypr/script/xdg-desktop-portal-hyprland.sh", -- reset XDPH for screenshare
+		"~/.config/hypr/scripts/xdg-desktop-portal-hyprland.sh", -- reset XDPH for screenshare
 		"dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP", -- for XDPH
 		"dbus-update-activation-environment --systemd --all", -- for XDPH
 		"systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP", --  for XDPH
 
 		-- Program
-		"env QS_ICON_THEME=Papirus qs -c " .. QS_CONFIG,
 		"udiskie",
 		"nm-applet",
 

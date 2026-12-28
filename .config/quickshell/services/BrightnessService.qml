@@ -5,24 +5,29 @@ import Quickshell.Io
 
 Singleton {
     id: root
+    property string device
     property int brightness
     property int maxBrightness
     property real percentage: recalculatePercentage(brightness)
 
+    // get device on mount
     Process {
-        command: ["brightnessctl", "get"]
+        command: ["brightnessctl", "-m", "-c", "backlight"]
         running: true
         stdout: StdioCollector {
-            onStreamFinished: root.brightness = this.text
+            onStreamFinished: {
+                const values = this.text.split(",");
+                root.device = values[0];
+                root.maxBrightness = values[4];
+            }
         }
     }
 
-    Process {
-        command: ["brightnessctl", "m"]
-        running: true
-        stdout: StdioCollector {
-            onStreamFinished: root.maxBrightness = this.text
-        }
+    FileView {
+        watchChanges: true
+        path: root.device ? `/sys/class/backlight/${root.device}/actual_brightness` : ""
+        onFileChanged: reload()
+        onLoaded: root.brightness = parseInt(text())
     }
 
     Process {

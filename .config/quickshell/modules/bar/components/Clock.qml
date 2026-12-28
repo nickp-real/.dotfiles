@@ -1,7 +1,7 @@
 import QtQuick
-import qs.modules.bar.services
 import qs.components
 import qs.modules.bar.components
+import qs.services
 
 import "root:config.js" as Config
 
@@ -11,7 +11,7 @@ FadeItem {
 
     Row {
         id: root
-        readonly property list<string> timeTextSplit: Time.time.split(" ")
+        readonly property list<string> timeTextSplit: TimeService.time.split(" ")
         spacing: 4
         anchors.centerIn: parent
 

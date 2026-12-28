@@ -5,7 +5,7 @@ import Quickshell
 Singleton {
     readonly property var actions: ({
             lock: {
-                command: ["hyprlock", "-q", "--immediate-render"],
+                command: ["qs", "ipc", "call", "lock-screen", "lock"],
                 icon: "lock-icon.svg",
                 requireConfirm: false
             },

@@ -28,7 +28,7 @@ Item {
             to: "visible"
             SequentialAnimation {
                 PauseAnimation {
-                    duration: 600
+                    duration: 300
                 }
                 PropertyAction {
                     target: root
@@ -38,7 +38,7 @@ Item {
                     target: root
                     property: "opacity"
                     duration: 150
-                    easing.type: Easing.OutQuad
+                    easing.type: Easing.OutCubic
                 }
             }
         },

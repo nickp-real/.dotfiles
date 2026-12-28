@@ -1,6 +1,7 @@
 import QtQuick
-import QtQuick.Controls
 import Quickshell.Networking
+
+import qs.components
 
 import "root:config.js" as Config
 
@@ -15,12 +16,16 @@ Column {
             field.forceActiveFocus();
     }
 
-    TextField {
+    StyledTextInput {
         id: field
         focus: root.visible
         placeholderText: "Password"
-        width: 120
+        width: 200
+        height: 32
+        font.pixelSize: Config.font.sm
+
         color: Config.colors.text
         echoMode: TextInput.Password
+        border.width: 2
     }
 }

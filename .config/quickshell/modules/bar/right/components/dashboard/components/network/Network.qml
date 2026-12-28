@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import Quickshell
 import Quickshell.Networking
 import qs.modules.bar.right.components.dashboard.components
 
@@ -32,15 +33,54 @@ DashboardSection {
         }
     }
 
+    property var sortedNetworks: []
     readonly property bool isWifi: NetworkDeviceService.count > 0 && NetworkDeviceService.deviceType === DeviceType.Wifi
+
+    function refreshNetwork() {
+        if (!root.isWifi || !WifiService.enabled) {
+            root.sortedNetworks = [];
+            return;
+        }
+        root.sortedNetworks = [...WifiService.sortWifiNetworks(NetworkService.getNetworks(NetworkDeviceService.current))];
+    }
+
+    Component.onCompleted: refreshNetwork()
+    onIsWifiChanged: refreshNetwork()
 
     onVisibleChanged: {
         if (!visible)
             return;
         NetworkService.checkConnectivity();
-        if (WifiService.enabled)
+        if (WifiService.enabled) {
             WifiService.rescanWifi(false);
+            refreshNetwork();
+        }
         VPNService.listVPN();
+    }
+
+    Connections {
+        target: NetworkDeviceService
+        function onCurrentChanged() {
+            root.refreshNetwork();
+        }
+    }
+
+    Connections {
+        target: WifiService
+        function onEnabledChanged() {
+            root.refreshNetwork();
+        }
+        function onScanningChanged() {
+            if (!WifiService.scanning)
+                root.refreshNetwork();
+        }
+    }
+
+    Connections {
+        target: NetworkDeviceService.current?.networks
+        function onValuesChanged() {
+            root.refreshNetwork();
+        }
     }
 
     ColumnLayout {
@@ -52,12 +92,15 @@ DashboardSection {
         NetworkDevicePager {}
 
         Item {
-            Layout.preferredHeight: 120
+            Layout.preferredHeight: 240
             Layout.fillWidth: true
 
             ListView {
                 visible: root.isWifi
-                model: root.isWifi ? WifiService.sortWifiNetworks(NetworkService.getNetworks(NetworkDeviceService.current)) : []
+                model: ScriptModel {
+                    values: root.sortedNetworks
+                    comparisonMode: ObjectComparison.Identity
+                }
                 anchors.fill: parent
                 spacing: Config.padding / 2
                 clip: true

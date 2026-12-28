@@ -14,6 +14,9 @@ PanelWindow {
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
 
+    implicitHeight: root.container.implicitHeight
+    implicitWidth: root.container.implicitWidth
+
     mask: Region {
         item: container
         bottomLeftRadius: container.bottomLeftRadius

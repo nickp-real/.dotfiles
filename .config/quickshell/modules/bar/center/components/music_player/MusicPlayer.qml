@@ -15,40 +15,15 @@ FadeItem {
     property MprisPlayer player: MusicPlayerService.player
 
     RowLayout {
-        spacing: Config.padding
+        spacing: Config.padding * 2
         width: root.implicitWidth
         height: root.implicitHeight
 
-        Item {
+        MusicJacket {
             Layout.preferredWidth: root.implicitHeight
             Layout.preferredHeight: root.implicitHeight
-
-            Image {
-                id: image
-                anchors.fill: parent
-                source: root.player?.trackArtUrl
-                visible: false
-                fillMode: Image.PreserveAspectCrop
-                asynchronous: true
-                cache: false
-                sourceSize.height: root.implicitHeight
-                sourceSize.width: sourceSize.height
-            }
-            Rectangle {
-                id: mask
-                anchors.fill: image
-                radius: Config.radius
-                visible: false
-                layer.enabled: true
-                layer.smooth: true
-            }
-
-            MultiEffect {
-                anchors.fill: image
-                source: image
-                maskEnabled: true
-                maskSource: mask
-            }
+            source: root.player?.trackArtUrl
+            isPlaying: root.player?.isPlaying
         }
 
         ColumnLayout {

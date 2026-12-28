@@ -35,6 +35,7 @@ Rectangle {
             // fillMode: Image.PreserveAspectFit
             visible: source.toString() !== ""
             source: card.modelData.image || card.modelData.appIcon || ""
+            colorization: false
         }
 
         ColumnLayout {

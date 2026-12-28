@@ -24,7 +24,7 @@ Item {
                 property bool isWorkspaceFocused: Hyprland.focusedWorkspace?.id === modelData.id
 
                 hoverEnabled: true
-                style.color: isWorkspaceFocused || workspace.hovered ? Config.colors.accent : isActive ? Config.colors.surfaceElevated : Config.colors.surface
+                style.color: isWorkspaceFocused || workspace.hovered ? Config.colors.accent : isActive ? Config.colors.mutedBg : Config.colors.surface
 
                 onClicked: Quickshell.execDetached(["hyprctl", "dispatch", `hl.dsp.focus({workspace = ${workspace.modelData.name}})`])
 
