@@ -2,9 +2,11 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
+import Quickshell.Hyprland
 import qs.modules.bar.components
 import qs.services
 import qs.components
+import qs.utils
 import qs.components.animations
 
 import qs.commons
@@ -133,6 +135,9 @@ Variants {
         }
 
         function displayNotification(component: Component) {
+            if (!MonitorUtils.isFocused(modelData))
+                return;
+
             if (component != nextComponent) {
                 nextComponent = component;
                 if (container.state === "visible")
