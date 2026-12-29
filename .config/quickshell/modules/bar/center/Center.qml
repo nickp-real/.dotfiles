@@ -5,7 +5,7 @@ import qs.modules.bar.center.components
 import qs.modules.bar.center.components.notification
 import qs.modules.bar.center.components.music_player
 
-import "root:config.js" as Config
+import qs.commons
 
 Variants {
     model: Quickshell.screens

@@ -1,7 +1,7 @@
 import Quickshell
 import Quickshell.Wayland
 
-import "root:config.js" as Config
+import qs.commons
 
 Variants {
     model: Quickshell.screens

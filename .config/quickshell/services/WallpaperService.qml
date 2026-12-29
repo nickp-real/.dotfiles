@@ -4,7 +4,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 
-import "root:config.js" as Config
+import qs.commons
 
 Singleton {
     Process {

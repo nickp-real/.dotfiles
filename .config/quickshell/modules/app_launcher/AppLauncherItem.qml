@@ -1,8 +1,9 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.components
+import qs.components.animations
 
-import "root:config.js" as Config
+import qs.commons
 
 Rectangle {
     id: item
@@ -21,9 +22,7 @@ Rectangle {
 
     Behavior on color {
         enabled: item.isSettled
-        ColorAnimation {
-            duration: 100
-        }
+        StandardColorAnimation {}
     }
 
     RowLayout {
@@ -33,25 +32,19 @@ Rectangle {
         anchors.leftMargin: Config.padding
         spacing: Config.padding
 
-        Item {
-            width: icon.width
-            height: icon.height
-            Icon {
-                id: icon
-                anchors.fill: parent
-                source: item.icon
-                colorization: false
-            }
+        Icon {
+            id: icon
+            source: item.icon
+            colorization: false
         }
+
         StyledText {
             Layout.fillWidth: true
             text: item.name
-            color: item.isCurrentItem ? Config.colors.onAccent : Config.colors.text
+            color: item.isCurrentItem ? Config.colors.accentFg : Config.colors.text
             Behavior on color {
                 enabled: item.isSettled
-                ColorAnimation {
-                    duration: 100
-                }
+                StandardColorAnimation {}
             }
         }
     }

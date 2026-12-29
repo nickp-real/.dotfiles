@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell.Networking
 import qs.components
 
-import "root:config.js" as Config
+import qs.commons
 
 StyledText {
     id: root
@@ -39,5 +39,5 @@ StyledText {
     visible: text !== ""
     color: Config.colors.errorFg
     text: root.error
-    font.pixelSize: Config.font.sm
+    font.pixelSize: Config.font.size.sm
 }

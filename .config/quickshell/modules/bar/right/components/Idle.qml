@@ -3,7 +3,7 @@ import qs.components
 import qs.services
 import qs.modules.bar.components
 
-import "root:config.js" as Config
+import qs.commons
 
 FadeItem {
     implicitWidth: content.implicitWidth

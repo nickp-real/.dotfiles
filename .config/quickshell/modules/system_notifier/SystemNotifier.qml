@@ -5,8 +5,9 @@ import Quickshell.Wayland
 import qs.modules.bar.components
 import qs.services
 import qs.components
+import qs.components.animations
 
-import "root:config.js" as Config
+import qs.commons
 
 Variants {
     model: Quickshell.screens
@@ -14,6 +15,7 @@ Variants {
     BarPanel {
         id: root
 
+        implicitHeight: Config.bar.height + Config.padding
         container.implicitWidth: 224
         container.bottomLeftRadius: Config.bar.radius
         container.bottomRightRadius: Config.bar.radius
@@ -25,6 +27,7 @@ Variants {
                 name: "idle"
                 PropertyChanges {
                     root.container.implicitHeight: 0
+                    runningComponent.opacity: 0
                     runningComponent.sourceComponent: null
                 }
             },
@@ -32,6 +35,7 @@ Variants {
                 name: "volume"
                 PropertyChanges {
                     runningComponent.sourceComponent: volumeSlider
+                    runningComponent.opacity: 1
                     root.container.implicitHeight: Config.bar.height + Config.padding
                 }
             },
@@ -39,6 +43,7 @@ Variants {
                 name: "brightness"
                 PropertyChanges {
                     runningComponent.sourceComponent: brightnessSlider
+                    runningComponent.opacity: 1
                     root.container.implicitHeight: Config.bar.height + Config.padding
                 }
             }
@@ -49,14 +54,18 @@ Variants {
                 from: "idle"
                 to: "*"
                 SequentialAnimation {
-                    NumberAnimation {
+                    EnterAnimation {
                         target: root.container
-                        duration: 100
+                        duration: Config.animation.duration.slow
                         properties: "implicitHeight"
                     }
                     PropertyAction {
                         target: runningComponent
                         property: "sourceComponent"
+                    }
+                    EnterAnimation {
+                        target: runningComponent
+                        property: "opacity"
                     }
                 }
             },
@@ -64,13 +73,17 @@ Variants {
                 from: "*"
                 to: "idle"
                 SequentialAnimation {
+                    ExitAnimation {
+                        target: runningComponent
+                        property: "opacity"
+                    }
                     PropertyAction {
                         target: runningComponent
                         property: "sourceComponent"
                     }
-                    NumberAnimation {
+                    ExitAnimation {
                         target: root.container
-                        duration: 100
+                        duration: Config.animation.duration.slow
                         properties: "implicitHeight"
                     }
                 }

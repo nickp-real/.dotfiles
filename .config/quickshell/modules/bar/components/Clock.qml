@@ -3,7 +3,7 @@ import qs.components
 import qs.modules.bar.components
 import qs.services
 
-import "root:config.js" as Config
+import qs.commons
 
 FadeItem {
     implicitHeight: parent.height

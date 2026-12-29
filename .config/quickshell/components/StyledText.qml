@@ -1,11 +1,11 @@
 import QtQuick
 
-import "root:config.js" as Config
+import qs.commons
 
 Text {
     font {
         family: Config.font.family
-        pixelSize: Config.font.md
+        pixelSize: Config.font.size.md
     }
     color: Config.colors.text
 }

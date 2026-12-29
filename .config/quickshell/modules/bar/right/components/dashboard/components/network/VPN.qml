@@ -4,7 +4,7 @@ import QtQuick.Layouts
 import qs.components
 import qs.services.network
 
-import "root:config.js" as Config
+import qs.commons
 
 ColumnLayout {
     id: root

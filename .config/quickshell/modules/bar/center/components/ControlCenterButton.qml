@@ -1,6 +1,6 @@
 import qs.components
 
-import "root:config.js" as Config
+import qs.commons
 
 Button {
     id: root

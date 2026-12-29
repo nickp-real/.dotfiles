@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import qs.components
 
-import "root:config.js" as Config
+import qs.commons
 
 PopupPanelWindow {
     id: root
@@ -61,8 +61,8 @@ PopupPanelWindow {
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Are you sure?"
-                    font.pixelSize: Config.font.base
-                    color: Config.colors.onAccent
+                    font.pixelSize: Config.font.size.base
+                    color: Config.colors.accentFg
                 }
             }
 

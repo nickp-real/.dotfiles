@@ -1,5 +1,8 @@
 import QtQuick
 
+import qs.commons
+import qs.components.animations
+
 Item {
     id: root
     required property bool shown
@@ -28,17 +31,15 @@ Item {
             to: "visible"
             SequentialAnimation {
                 PauseAnimation {
-                    duration: 300
+                    duration: Config.animation.duration.normal + Config.animation.duration.slow
                 }
                 PropertyAction {
                     target: root
                     property: "visible"
                 }
-                NumberAnimation {
+                EnterAnimation {
                     target: root
                     property: "opacity"
-                    duration: 150
-                    easing.type: Easing.OutCubic
                 }
             }
         },
@@ -46,11 +47,9 @@ Item {
             from: "visible"
             to: "hidden"
             SequentialAnimation {
-                NumberAnimation {
+                ExitAnimation {
                     target: root
                     property: "opacity"
-                    duration: 150
-                    easing.type: Easing.OutQuad
                 }
                 PropertyAction {
                     target: root

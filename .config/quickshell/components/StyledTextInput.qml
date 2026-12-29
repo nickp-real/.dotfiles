@@ -1,13 +1,13 @@
 import QtQuick
 import QtQuick.Controls
 
-import "root:config.js" as Config
+import qs.commons
 
 TextField {
     property alias border: background.border
 
     font.family: Config.font.family
-    font.pixelSize: Config.font.md
+    font.pixelSize: Config.font.size.md
     color: Config.colors.text
     width: 240
     height: 40

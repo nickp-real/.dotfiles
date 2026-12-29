@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 import qs.components
 
-import "root:config.js" as Config
+import qs.commons
 
 PopupPanelWindow {
     id: root
@@ -86,8 +86,8 @@ PopupPanelWindow {
                     StyledText {
                         id: hostname
                         anchors.centerIn: parent
-                        font.pixelSize: Config.font.base
-                        color: Config.colors.onAccent
+                        font.pixelSize: Config.font.size.base
+                        color: Config.colors.accentFg
                     }
                 }
                 Rectangle {
@@ -98,9 +98,9 @@ PopupPanelWindow {
                     StyledText {
                         id: uptime
                         anchors.centerIn: parent
-                        font.pixelSize: Config.font.base
+                        font.pixelSize: Config.font.size.base
                         font.family: Config.font.family
-                        color: Config.colors.onAccent
+                        color: Config.colors.accentFg
                     }
                 }
             }

@@ -2,8 +2,9 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import qs.components
+import qs.components.animations
 
-import "root:config.js" as Config
+import qs.commons
 
 Item {
     implicitHeight: parent.height
@@ -32,15 +33,13 @@ Item {
                     verticalAlignment: Text.AlignVCenter
                     horizontalAlignment: Text.AlignHCenter
                     text: workspace.modelData.name
-                    color: workspace.isWorkspaceFocused || workspace.hovered ? Config.colors.onAccent : workspace.isActive ? Config.colors.mutedFg : Config.colors.text
+                    color: workspace.isWorkspaceFocused || workspace.hovered ? Config.colors.accentFg : workspace.isActive ? Config.colors.mutedFg : Config.colors.text
 
                     Behavior on color {
-                        ColorAnimation {
-                            duration: 100
-                        }
+                        StandardColorAnimation {}
                     }
 
-                    font.weight: 600
+                    font.weight: Config.font.weight.medium
                 }
             }
         }

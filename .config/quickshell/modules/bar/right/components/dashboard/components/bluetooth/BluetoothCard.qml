@@ -3,7 +3,7 @@ import Quickshell.Bluetooth
 import qs.services
 import qs.components
 
-import "root:config.js" as Config
+import qs.commons
 
 Rectangle {
     id: root
@@ -57,7 +57,7 @@ Rectangle {
                 }
                 StyledText {
                     text: root.modelData.address && (root.modelData.name || root.modelData.deviceName) ? root.modelData.address : ""
-                    font.pixelSize: Config.font.sm
+                    font.pixelSize: Config.font.size.sm
                 }
                 StyledText {
                     text: root.modelData.paired ? "Paired" : root.modelData.pairing ? "Pairing..." : ""

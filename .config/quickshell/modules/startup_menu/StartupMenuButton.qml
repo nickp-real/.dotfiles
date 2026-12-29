@@ -1,7 +1,7 @@
 import QtQuick
 import qs.components
 
-import "root:config.js" as Config
+import qs.commons
 
 Button {
     id: root
@@ -18,6 +18,6 @@ Button {
         implicitWidth: Config.startupMenu.button.icon.size
         implicitHeight: Config.startupMenu.button.icon.size
         source: root.iconSource
-        color: root.hovered || root.highlighted ? Config.colors.onAccent : Config.colors.text
+        color: root.hovered || root.highlighted ? Config.colors.accentFg : Config.colors.text
     }
 }

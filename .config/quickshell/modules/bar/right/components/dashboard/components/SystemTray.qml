@@ -5,7 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.components
 
-import "root:config.js" as Config
+import qs.commons
 
 Item {
     id: root

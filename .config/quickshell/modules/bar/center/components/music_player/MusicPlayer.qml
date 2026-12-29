@@ -6,7 +6,7 @@ import qs.modules.bar.components
 import qs.components
 import qs.services
 
-import "root:config.js" as Config
+import qs.commons
 
 FadeItem {
     id: root
@@ -43,7 +43,7 @@ FadeItem {
                     text: root.player?.trackArtist
                     wrapMode: Text.NoWrap
                     elide: Text.ElideRight
-                    font.pixelSize: Config.font.sm
+                    font.pixelSize: Config.font.size.sm
                 }
             }
 

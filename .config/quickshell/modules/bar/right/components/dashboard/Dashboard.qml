@@ -6,7 +6,7 @@ import qs.modules.bar.right.components.dashboard.components.bluetooth
 import qs.modules.bar.components
 import qs.components
 
-import "root:config.js" as Config
+import qs.commons
 
 FadeItem {
     id: root

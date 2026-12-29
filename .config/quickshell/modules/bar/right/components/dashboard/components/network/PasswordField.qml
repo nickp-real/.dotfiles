@@ -3,7 +3,7 @@ import Quickshell.Networking
 
 import qs.components
 
-import "root:config.js" as Config
+import qs.commons
 
 Column {
     id: root
@@ -22,7 +22,7 @@ Column {
         placeholderText: "Password"
         width: 200
         height: 32
-        font.pixelSize: Config.font.sm
+        font.pixelSize: Config.font.size.sm
 
         color: Config.colors.text
         echoMode: TextInput.Password

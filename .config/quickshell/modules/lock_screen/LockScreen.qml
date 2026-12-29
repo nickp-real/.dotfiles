@@ -7,7 +7,7 @@ import qs.services.lock_screen
 import qs.services
 import qs.components
 
-import "root:config.js" as Config
+import qs.commons
 
 Variants {
     model: Quickshell.screens
@@ -107,7 +107,7 @@ Variants {
                 }
 
                 text: LanguageService.keyboardLanguage.toUpperCase()
-                font.pixelSize: Config.font.lg
+                font.pixelSize: Config.font.size.lg
             }
         }
     }

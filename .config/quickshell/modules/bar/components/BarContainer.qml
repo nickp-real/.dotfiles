@@ -1,7 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 
-import "root:config.js" as Config
+import qs.commons
+import qs.components.animations
 
 Rectangle {
     id: root
@@ -16,12 +17,11 @@ Rectangle {
         to: "*"
         SequentialAnimation {
             PauseAnimation {
-                duration: 150
+                duration: Config.animation.duration.normal
             }
-            NumberAnimation {
+            StandardAnimation {
                 target: root
-                duration: 150
-                easing: Easing.OutQuad
+                duration: Config.animation.duration.slow
                 properties: "implicitWidth,implicitHeight"
             }
         }

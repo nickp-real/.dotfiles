@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import qs.components
 import qs.services
 
-import "root:config.js" as Config
+import qs.commons
 
 Loader {
     active: PowerService.isLaptop
@@ -17,14 +17,14 @@ Loader {
 
             StyledText {
                 text: `${Math.ceil(PowerService.percentage * 100)}%`
-                font.pixelSize: Config.font.base * 2
+                font.pixelSize: Config.font.size.base * 2
                 font.features: {
                     "tnum": 1
                 }
             }
             StyledText {
                 text: PowerService.status
-                font.pixelSize: Config.font.base
+                font.pixelSize: Config.font.size.base
             }
         }
 
@@ -45,8 +45,8 @@ Loader {
                         text: PowerService.getPowerProfile(modelData)
                         verticalAlignment: Text.AlignVCenter
                         horizontalAlignment: Text.AlignHCenter
-                        font.pixelSize: Config.font.base
-                        color: PowerService.currentPowerProfile === modelData ? Config.colors.onAccent : Config.colors.mutedFg
+                        font.pixelSize: Config.font.size.base
+                        color: PowerService.currentPowerProfile === modelData ? Config.colors.accentFg : Config.colors.mutedFg
                     }
                 }
             }

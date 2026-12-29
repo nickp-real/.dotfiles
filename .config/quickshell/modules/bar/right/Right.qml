@@ -5,7 +5,7 @@ import qs.modules.bar.components
 import qs.modules.bar.right.components
 import qs.modules.bar.right.components.dashboard
 
-import "root:config.js" as Config
+import qs.commons
 
 Variants {
     model: Quickshell.screens

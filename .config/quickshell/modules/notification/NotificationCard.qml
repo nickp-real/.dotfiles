@@ -3,7 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.components
 
-import "root:config.js" as Config
+import qs.commons
 
 Rectangle {
     id: card
@@ -46,8 +46,8 @@ Rectangle {
                 Layout.fillWidth: true
                 text: card.modelData.summary
                 color: Config.colors.infoFg
-                font.pixelSize: Config.font.size
-                font.weight: 600
+                font.pixelSize: Config.font.size.md
+                font.weight: Config.font.weight.mediumBold
                 elide: Text.ElideRight
             }
 
@@ -56,7 +56,7 @@ Rectangle {
                 visible: text !== ""
                 text: card.modelData.body
                 color: Config.colors.mutedFg
-                font.pixelSize: Config.font.size - 1
+                font.pixelSize: Config.font.size.sm - 1
                 wrapMode: Text.WordWrap
             }
         }

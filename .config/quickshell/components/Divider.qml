@@ -1,6 +1,6 @@
 import QtQuick
 
-import "root:config.js" as Config
+import qs.commons
 
 Rectangle {
     color: Config.colors.divider

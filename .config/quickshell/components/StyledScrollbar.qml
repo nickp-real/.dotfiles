@@ -1,24 +1,56 @@
 import QtQuick
 import QtQuick.Controls
 
-import "root:config.js" as Config
+import qs.commons
+import qs.components.animations
 
 ScrollBar {
     id: root
     property bool show: root.active || root.hovered
     policy: ScrollBar.AsNeeded
+
+    state: root.show ? "visible" : "hidden"
+
+    states: [
+        State {
+            name: "hidden"
+            PropertyChanges {
+                content.opacity: 0
+            }
+        },
+        State {
+            name: "visible"
+            PropertyChanges {
+                content.opacity: 1
+            }
+        }
+    ]
+
+    transitions: [
+        Transition {
+            from: "hidden"
+            to: "visible"
+            EnterAnimation {
+                target: content
+                duration: Config.animation.duration.fast
+                property: "opacity"
+            }
+        },
+        Transition {
+            from: "visible"
+            to: "hidden"
+            ExitAnimation {
+                target: content
+                duration: Config.animation.duration.slower
+                property: "opacity"
+            }
+        }
+    ]
+
     contentItem: Rectangle {
-        opacity: root.show ? 1 : 0
+        id: content
         implicitWidth: 8
         color: Config.colors.accent
         radius: Config.radius
-
-        Behavior on opacity {
-            // enabled: !root.show
-            NumberAnimation {
-                duration: 500
-                easing.type: Easing.OutCubic
-            }
-        }
     }
 }

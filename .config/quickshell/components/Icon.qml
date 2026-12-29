@@ -5,7 +5,8 @@ import QtQuick.Effects
 import Quickshell
 import Quickshell.Widgets
 
-import "root:config.js" as Config
+import qs.commons
+import qs.components.animations
 
 Item {
     id: root
@@ -18,8 +19,8 @@ Item {
     implicitHeight: Config.icon.height
 
     Behavior on opacity {
-        NumberAnimation {
-            duration: 100
+        StandardAnimation {
+            duration: Config.animation.duration.fast
         }
     }
 

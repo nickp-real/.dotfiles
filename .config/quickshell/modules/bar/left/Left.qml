@@ -3,7 +3,7 @@ import Quickshell
 import qs.modules.bar.components
 import qs.modules.bar.left.components.workspaces
 
-import "root:config.js" as Config
+import qs.commons
 
 Variants {
     model: Quickshell.screens

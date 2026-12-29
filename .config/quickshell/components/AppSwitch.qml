@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 
-import "root:config.js" as Config
+import qs.commons
 
 Switch {
     id: root

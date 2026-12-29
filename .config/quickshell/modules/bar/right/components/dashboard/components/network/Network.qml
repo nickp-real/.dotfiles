@@ -8,7 +8,7 @@ import qs.modules.bar.right.components.dashboard.components
 import qs.services.network
 import qs.components
 
-import "root:config.js" as Config
+import qs.commons
 
 DashboardSection {
     id: root

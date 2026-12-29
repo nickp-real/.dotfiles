@@ -1,20 +1,19 @@
 import QtQuick
 
-import "root:config.js" as Config
+import qs.commons
+import qs.components.animations
 
 Rectangle {
     radius: Config.innerRadius
     color: Config.colors.buttonBg
 
     Behavior on color {
-        ColorAnimation {
-            duration: 100
-        }
+        StandardColorAnimation {}
     }
 
     Behavior on opacity {
-        NumberAnimation {
-            duration: 100
+        StandardAnimation {
+            duration: Config.animation.duration.fast
         }
     }
 }

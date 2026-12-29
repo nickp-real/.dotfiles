@@ -1,7 +1,8 @@
 import QtQuick
 import Quickshell.Widgets
 
-import "root:config.js" as Config
+import qs.commons
+import qs.components.animations
 
 Item {
     id: root
@@ -47,9 +48,7 @@ Item {
         rotation: root.isPlaying ? 20 : 0
 
         Behavior on rotation {
-            NumberAnimation {
-                duration: 200
-            }
+            StandardAnimation {}
         }
 
         Rectangle {

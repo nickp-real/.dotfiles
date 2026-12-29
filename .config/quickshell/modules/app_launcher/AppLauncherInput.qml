@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 
-import "root:config.js" as Config
+import qs.commons
 
 Rectangle {
     id: root
@@ -22,7 +22,7 @@ Rectangle {
         color: Config.colors.mutedFg
         placeholderText: "Search..."
         font.family: Config.font.family
-        font.pixelSize: Config.font.base
+        font.pixelSize: Config.font.size.base
 
         background: null
 

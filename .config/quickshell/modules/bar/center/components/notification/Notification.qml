@@ -5,7 +5,7 @@ import qs.modules.bar.components
 import qs.components
 import qs.services
 
-import "root:config.js" as Config
+import qs.commons
 
 FadeItem {
     id: root
@@ -25,7 +25,7 @@ FadeItem {
                 Layout.fillWidth: true
                 text: "Notifications"
                 color: Config.colors.infoFg
-                font.pixelSize: Config.font.base + 2
+                font.pixelSize: Config.font.size.base
                 font.weight: 600
             }
 
@@ -33,7 +33,7 @@ FadeItem {
                 text: "Clear all"
                 visible: root.history.count > 0
                 color: Config.colors.errorFg
-                font.pixelSize: Config.font.base - 2
+                font.pixelSize: Config.font.size.md
                 MouseArea {
                     anchors.fill: parent
                     onClicked: root.history.clear()
@@ -83,19 +83,19 @@ FadeItem {
                             Layout.fillWidth: true
                             text: card.summary
                             color: Config.colors.infoFg
-                            font.pixelSize: Config.font.base
+                            font.pixelSize: Config.font.size.base
                             font.weight: 600
                             elide: Text.ElideRight
                         }
                         StyledText {
                             text: card.time
                             color: Config.colors.textSecondary
-                            font.pixelSize: Config.font.base - 2
+                            font.pixelSize: Config.font.size.md
                         }
                         StyledText {
                             text: "x"
                             color: Config.colors.textSecondary
-                            font.pixelSize: Config.font.base - 2
+                            font.pixelSize: Config.font.size.md
                             MouseArea {
                                 anchors.fill: parent
                                 onClicked: root.history.remove(card.index)
@@ -108,7 +108,7 @@ FadeItem {
                         visible: text !== ""
                         text: card.body
                         color: Config.colors.mutedFg
-                        font.pixelSize: Config.font.base - 1
+                        font.pixelSize: Config.font.size.md
                         wrapMode: Text.WordWrap
                     }
 
@@ -117,7 +117,7 @@ FadeItem {
                         visible: text !== ""
                         text: card.appName
                         color: Config.colors.textSecondary
-                        font.pixelSize: Config.font.base - 4
+                        font.pixelSize: Config.font.size.sm
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -131,7 +131,7 @@ FadeItem {
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             text: "No notifications"
-            font.pixelSize: Config.font.base
+            font.pixelSize: Config.font.size.base
         }
     }
 }

@@ -4,7 +4,7 @@ import qs.modules.bar.right.components.dashboard.components
 import qs.components
 import qs.services
 
-import "root:config.js" as Config
+import qs.commons
 
 DashboardSection {
     title: "Bluetooth"

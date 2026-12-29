@@ -3,7 +3,7 @@ import QtQuick.Layouts
 
 import qs.components
 
-import "root:config.js" as Config
+import qs.commons
 
 ColumnLayout {
     id: root
@@ -21,7 +21,7 @@ ColumnLayout {
         }
         StyledText {
             text: root.title
-            font.pixelSize: Config.font.lg
+            font.pixelSize: Config.font.size.lg
         }
         Item {
             id: space

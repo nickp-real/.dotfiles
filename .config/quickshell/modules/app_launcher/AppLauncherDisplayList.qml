@@ -3,7 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import qs.components
 
-import "root:config.js" as Config
+import qs.commons
 
 PopupWindow {
     property alias listView: list

@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell.Networking
 import qs.components
 
-import "root:config.js" as Config
+import qs.commons
 
 Rectangle {
     id: root
@@ -36,7 +36,7 @@ Rectangle {
                 StyledText {
                     text: !root.device || !root.hasLink ? "Cable unplugged" : root.connected ? `${root.device.name} • ${root.device.linkSpeed} Mb/s` : `Link • ${root.device.linkSpeed} Mb/s`
                     color: Config.colors.accent
-                    font.pixelSize: Config.font.sm
+                    font.pixelSize: Config.font.size.sm
                 }
             }
         }

@@ -5,7 +5,7 @@ import Quickshell.Networking
 import qs.services.network
 import qs.components
 
-import "root:config.js" as Config
+import qs.commons
 
 Rectangle {
     id: root
@@ -68,7 +68,7 @@ Rectangle {
                         visible: root.connected || root.known
                         text: root.connected ? "Connected" : "Known"
                         color: Config.colors.accent
-                        font.pixelSize: Config.font.sm
+                        font.pixelSize: Config.font.size.sm
                     }
                     StyledText {
                         text: "Work login, use nmcli"
