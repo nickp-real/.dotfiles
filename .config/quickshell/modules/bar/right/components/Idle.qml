@@ -13,10 +13,18 @@ FadeItem {
         id: content
         spacing: Config.padding
 
+        KeyboardLanguageStatus {}
+
+        Divider {
+            implicitHeight: parent.implicitHeight
+            implicitWidth: 2
+        }
+
         Status {
-            value: Math.ceil(VolumeService.volume * 100)
+            text: `${Math.ceil(VolumeService.volume * 100)}%`
             icon.source: VolumeService.icon
         }
+
         Loader {
             active: PowerService.isLaptop
             sourceComponent: Row {
@@ -26,7 +34,7 @@ FadeItem {
                     implicitWidth: 2
                 }
                 Status {
-                    value: Math.ceil(PowerService.percentage * 100)
+                    text: `${Math.ceil(PowerService.percentage * 100)}%`
                     icon.source: PowerService.icon
                 }
             }

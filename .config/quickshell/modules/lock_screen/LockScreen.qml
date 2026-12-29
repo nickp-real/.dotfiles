@@ -98,7 +98,7 @@ Variants {
                 }
             }
 
-            StyledText {
+            KeyboardLanguageStatus {
                 anchors {
                     right: parent.right
                     bottom: parent.bottom
@@ -106,8 +106,7 @@ Variants {
                     bottomMargin: 20
                 }
 
-                text: LanguageService.keyboardLanguage.toUpperCase()
-                font.pixelSize: Config.font.size.lg
+                pixelSize: Config.font.size.lg
             }
         }
     }

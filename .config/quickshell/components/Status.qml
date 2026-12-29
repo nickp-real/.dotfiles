@@ -1,11 +1,11 @@
 import QtQuick
 import qs.components
 
-import qs.commons
-
 Item {
     id: root
-    property int value
+    property alias text: text.text
+    property alias pixelSize: text.font.pixelSize
+    property alias textWidth: text.width
     property alias icon: icon
 
     implicitHeight: row.implicitHeight
@@ -13,7 +13,7 @@ Item {
 
     Row {
         id: row
-        spacing: 4
+        spacing: 2
 
         Icon {
             id: icon
@@ -21,8 +21,8 @@ Item {
         }
 
         StyledText {
+            id: text
             anchors.verticalCenter: parent.verticalCenter
-            text: `${root.value}%`
             width: 32
             horizontalAlignment: Text.AlignRight
         }
