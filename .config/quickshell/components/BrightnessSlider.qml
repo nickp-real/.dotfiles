@@ -25,7 +25,7 @@ RowLayout {
     }
 
     StyledText {
-        text: `${Math.ceil(BrightnessService.percentage * 100)}%`
+        text: `${Math.round(BrightnessService.percentage * 100)}%`
         Layout.preferredWidth: 40
         horizontalAlignment: Text.AlignRight
     }

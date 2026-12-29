@@ -14,37 +14,38 @@ Variants {
 
     BarPanel {
         id: root
+        readonly property int topGap: Math.floor(modelData.height / 64)
+        property Component nextComponent
+        readonly property int containerWidth: 224
+        readonly property int containerSlideOffset: containerWidth * 0.4
 
-        implicitHeight: Config.bar.height + Config.padding
-        container.implicitWidth: 224
-        container.bottomLeftRadius: Config.bar.radius
-        container.bottomRightRadius: Config.bar.radius
-        visible: container.implicitHeight > 0
+        anchors {
+            top: true
+        }
+
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.namespace: "quickshell:notifier"
+
+        implicitHeight: Config.bar.height + Config.padding + topGap
+
+        container.implicitHeight: Config.bar.height + Config.padding
+        container.implicitWidth: containerWidth
+        container.radius: Config.bar.radius
+
+        visible: false
 
         container.state: "idle"
         container.states: [
             State {
                 name: "idle"
                 PropertyChanges {
-                    root.container.implicitHeight: 0
-                    runningComponent.opacity: 0
-                    runningComponent.sourceComponent: null
+                    root.container.y: -root.container.implicitHeight
                 }
             },
             State {
-                name: "volume"
+                name: "visible"
                 PropertyChanges {
-                    runningComponent.sourceComponent: volumeSlider
-                    runningComponent.opacity: 1
-                    root.container.implicitHeight: Config.bar.height + Config.padding
-                }
-            },
-            State {
-                name: "brightness"
-                PropertyChanges {
-                    runningComponent.sourceComponent: brightnessSlider
-                    runningComponent.opacity: 1
-                    root.container.implicitHeight: Config.bar.height + Config.padding
+                    root.container.y: root.topGap
                 }
             }
         ]
@@ -52,51 +53,31 @@ Variants {
         container.transitions: [
             Transition {
                 from: "idle"
-                to: "*"
-                SequentialAnimation {
-                    EnterAnimation {
-                        target: root.container
-                        duration: Config.animation.duration.slow
-                        properties: "implicitHeight"
-                    }
-                    PropertyAction {
-                        target: runningComponent
-                        property: "sourceComponent"
-                    }
-                    EnterAnimation {
-                        target: runningComponent
-                        property: "opacity"
-                    }
+                to: "visible"
+                EnterAnimation {
+                    target: root.container
+                    duration: Config.animation.duration.slow
+                    properties: "y"
                 }
             },
             Transition {
-                from: "*"
+                from: "visible"
                 to: "idle"
                 SequentialAnimation {
                     ExitAnimation {
-                        target: runningComponent
-                        property: "opacity"
-                    }
-                    PropertyAction {
-                        target: runningComponent
-                        property: "sourceComponent"
-                    }
-                    ExitAnimation {
                         target: root.container
                         duration: Config.animation.duration.slow
-                        properties: "implicitHeight"
+                        properties: "y"
+                    }
+                    ScriptAction {
+                        script: root.visible = false
                     }
                 }
             }
         ]
 
-        anchors {
-            top: true
-        }
-
-        WlrLayershell.layer: WlrLayer.Overlay
-
         HoverHandler {
+            id: hover
             onHoveredChanged: {
                 if (hovered) {
                     hideTimer.stop();
@@ -112,34 +93,84 @@ Variants {
             onTriggered: root.container.state = "idle"
         }
 
-        function displayNotification() {
-            hideTimer.stop();
-            hideTimer.restart();
+        SequentialAnimation {
+            id: swap
+            ParallelAnimation {
+                ExitAnimation {
+                    target: runningComponent
+                    duration: Config.animation.duration.fast
+                    to: 0
+                    property: "opacity"
+                }
+                ExitAnimation {
+                    target: slide
+                    duration: Config.animation.duration.fast
+                    to: root.containerSlideOffset
+                    property: "x"
+                }
+            }
+            ScriptAction {
+                script: {
+                    runningComponent.sourceComponent = root.nextComponent;
+                }
+            }
+            ParallelAnimation {
+                EnterAnimation {
+                    target: runningComponent
+                    duration: Config.animation.duration.fast
+                    from: 0
+                    to: 1
+                    property: "opacity"
+                }
+                EnterAnimation {
+                    target: slide
+                    duration: Config.animation.duration.fast
+                    from: -root.containerSlideOffset
+                    to: 0
+                    property: "x"
+                }
+            }
+        }
+
+        function displayNotification(component: Component) {
+            if (component != nextComponent) {
+                nextComponent = component;
+                if (container.state === "visible")
+                    swap.restart();
+                else
+                    runningComponent.sourceComponent = component;
+            }
+
+            visible = true;
+            container.state = "visible";
+
+            if (!hover.hovered)
+                hideTimer.restart();
         }
 
         Connections {
             target: VolumeService
             function onVolumeChanged() {
-                root.container.state = "volume";
-                root.displayNotification();
+                root.displayNotification(volumeSlider);
             }
             function onIsMutedChanged() {
-                root.container.state = "volume";
-                root.displayNotification();
+                root.displayNotification(volumeSlider);
             }
         }
 
         Connections {
             target: BrightnessService
             function onBrightnessChanged() {
-                root.container.state = "brightness";
-                root.displayNotification();
+                root.displayNotification(brightnessSlider);
             }
         }
 
         Loader {
             id: runningComponent
             Layout.preferredWidth: 200
+            transform: Translate {
+                id: slide
+            }
         }
 
         Component {

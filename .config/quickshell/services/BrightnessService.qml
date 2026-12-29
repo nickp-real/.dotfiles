@@ -25,7 +25,7 @@ Singleton {
 
     FileView {
         watchChanges: true
-        path: root.device ? `/sys/class/backlight/${root.device}/actual_brightness` : ""
+        path: root.device ? `/sys/class/backlight/${root.device}/brightness` : ""
         onFileChanged: reload()
         onLoaded: root.brightness = parseInt(text())
     }
