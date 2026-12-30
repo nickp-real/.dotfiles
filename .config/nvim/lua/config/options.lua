@@ -101,3 +101,7 @@ g.python3_host_prog = "/usr/bin/python3"
 -- % match timeout
 g.matchparen_timeout = 2000
 g.matchparen_insert_timeout = 1000
+
+---@type "office" | "personal"
+g.work_mode = "personal"
+if require("utils.work_mode").detect() then vim.g.work_mode = "office" end

@@ -1,5 +1,4 @@
 local nnoremap = require("utils.keymap_utils").nnoremap
-local skip_workspace_diagnostic_lsp = { "codebook" }
 
 local inlay_hint_setup = function(client, bufnr)
   local disabled_filetypes = { "TelescopePrompt" }

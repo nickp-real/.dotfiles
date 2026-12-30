@@ -113,7 +113,27 @@ return {
       end)
       local extra_lsp = { "gdscript", "qmlls" }
       vim.list_extend(lsp_config_names, extra_lsp)
+      local office_lsp = { "eslint" }
+      local personal_lsp = { "oxlint" }
+
       vim.lsp.enable(lsp_config_names)
+      local function apply_lsp()
+        local is_office = require("utils.work_mode").detect() ~= nil
+        if is_office then
+          vim.lsp.enable(office_lsp)
+          vim.lsp.enable(personal_lsp, false)
+        else
+          vim.lsp.enable(personal_lsp)
+          vim.lsp.enable(office_lsp, false)
+        end
+      end
+
+      apply_lsp()
+
+      vim.api.nvim_create_autocmd("DirChanged", {
+        desc = "run apply_lsp on dir changed",
+        callback = apply_lsp,
+      })
     end),
     ---@class MasonSettings
     opts = {

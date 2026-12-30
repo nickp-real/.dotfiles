@@ -60,21 +60,30 @@ return {
         callback = function() update_git_env_for_dotfiles() end,
       })
     end,
-    opts = {
-      projects = { "~/.dotfiles/.config/*", "~/Coding/*", "~/Coding/web_dev/*", "~/Coding/SmartSoftAsia/*" },
-      last_session_on_startup = false,
-      datapath = vim.fn.stdpath("data") .. "/sessions",
-      picker = { type = "snacks" },
-      session_manager_opts = {
-        autosave_ignore_filetypes = {
-          "man",
-          "ccc-ui",
-          "gitcommit",
-          "gitrebase",
-          "qf",
-          "toggleterm",
+    opts = function()
+      local projects = { "~/.dotfiles/.config/*", "~/Coding/*" }
+      local office_projects = vim.fn.glob("~/Coding/*/.nvim_work", false, true)
+
+      for _, dir in ipairs(office_projects) do
+        table.insert(projects, vim.fs.dirname(dir) .. "/*")
+      end
+
+      return {
+        projects = projects,
+        last_session_on_startup = false,
+        datapath = vim.fn.stdpath("data") .. "/sessions",
+        picker = { type = "snacks" },
+        session_manager_opts = {
+          autosave_ignore_filetypes = {
+            "man",
+            "ccc-ui",
+            "gitcommit",
+            "gitrebase",
+            "qf",
+            "toggleterm",
+          },
         },
-      },
-    },
+      }
+    end,
   },
 }

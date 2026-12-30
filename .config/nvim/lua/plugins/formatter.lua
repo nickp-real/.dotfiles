@@ -1,16 +1,22 @@
-local js_formatter = "prettierd"
+local function js_formatter()
+  if vim.g.work_mode == "office" then
+    return { "prettierd" }
+  else
+    return { "oxfmt" }
+  end
+end
 
 local formatters_by_ft = {
   lua = { "stylua" },
   python = { "black" },
-  javascript = { js_formatter },
-  typescript = { js_formatter },
-  javascriptreact = { js_formatter },
-  typescriptreact = { js_formatter },
-  vue = { js_formatter },
-  astro = { js_formatter },
-  svelte = { js_formatter },
-  markdown = { js_formatter },
+  javascript = js_formatter,
+  typescript = js_formatter,
+  javascriptreact = js_formatter,
+  typescriptreact = js_formatter,
+  vue = js_formatter,
+  astro = js_formatter,
+  svelte = js_formatter,
+  markdown = js_formatter,
   go = { "goimports-reviser", "gofumpt", "golines" },
   bash = { "shfmt" },
   sh = { "shfmt" },

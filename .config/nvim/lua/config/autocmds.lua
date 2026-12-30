@@ -94,6 +94,17 @@ create_autocmd("FocusGained", {
   end,
 })
 
+create_autocmd("DirChanged", {
+  desc = "change work mode on directory change/nvim open",
+  callback = function(event)
+    if require("utils.work_mode").detect() then
+      vim.g.work_mode = "office"
+    else
+      vim.g.work_mode = "personal"
+    end
+  end,
+})
+
 -- create_autocmd({ "BufWinEnter" }, {
 --   callback = function(event)
 --     local buf = event.buf
