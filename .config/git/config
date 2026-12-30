@@ -64,8 +64,8 @@
   insteadOf = git@github.com:nickp-real
   pushInsteadOf = git@github.com:nickp-real
 
-[includeIf "gitdir:SmartSoftAsia/"]
-  path = ~/.work.gitconfig
+[include]
+path = ~/.local.gitconfig
 
 [alias]
   adog = log --all --decorate --oneline --graph
